@@ -1,0 +1,11 @@
+# Secrets generated per user (see README)
+meta-homework/recipes-connectivity/wifi-config/files/wpa_supplicant-wlan0.conf
+meta-homework/recipes-mender/mender-server-certificate/files/server.crt
+server/mender-values.yml
+*.key
+*.pem
+
+# Build outputs and macOS metadata
+*.sdimg
+*.mender
+.DS_Store

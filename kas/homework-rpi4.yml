@@ -1,0 +1,50 @@
+header:
+  # kas configuration format version (not the kas release version).
+  # Matches the version used by meta-mender-community's scarthgap kas files.
+  # When files are combined via includes, kas uses the highest version among them.
+  version: 14
+  includes:
+    - repo: meta-mender-community
+      file: kas/raspberrypi4-64.yml
+
+machine: raspberrypi4-64
+distro: poky
+target: core-image-base
+
+repos:
+  meta-mender-community:
+    url: https://github.com/mendersoftware/meta-mender-community.git
+    branch: scarthgap
+    commit: 57f10880a166ccca9b49fa451983f44e72a39561
+    path: meta-mender-community
+  homework:
+    path: /repo
+    layers:
+      meta-homework:
+
+  # Override meta-mender-community's yocto-5.0.15 pins with yocto-5.0.21.
+  # 5.0.15 ships pseudo 1.9.0+git without openat2() support, which breaks
+  # do_package with host tar that has the CVE-2025-45582 fix (uses openat2).
+  openembedded-core:
+    commit: b4f06303e55c7270a8482a610927a1c41d5dbf9c
+  bitbake:
+    commit: d3b32587c2314febf96897f97e0172790b4fc1cf
+  meta-yocto:
+    commit: 8183b55783d45dd45691983bc0b407752a3449f4
+
+local_conf_header:
+  homework-build-host: |
+    DL_DIR = "/work/downloads"
+    SSTATE_DIR = "/work/sstate-scarthgap"
+    BB_NUMBER_THREADS = "4"
+    PARALLEL_MAKE = "-j 4"
+    INHERIT += "rm_work"
+  mender-artifact: |
+    MENDER_ARTIFACT_NAME = "release-1"
+  homework-image: |
+    LICENSE_FLAGS_ACCEPTED += "synaptics-killswitch"
+    EXTRA_IMAGE_FEATURES += "ssh-server-dropbear debug-tweaks"
+    HOMEWORK_SERVER_DOMAIN = "mender.homework.test"
+    HOMEWORK_SERVER_IP = "172.20.10.14"
+    MENDER_SERVER_URL = "https://${HOMEWORK_SERVER_DOMAIN}"
+    IMAGE_INSTALL:append = " linux-firmware-rpidistro-bcm43455 wifi-config mender-server-certificate"

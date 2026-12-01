@@ -1,0 +1,10 @@
+filter:
+  s3:
+    enabled: true
+    enableAuth: true
+    createBuckets:
+      - name: "mender-artifacts"
+  storageClass: local-path
+s3:
+  enabled: true
+  enableAuth: true
