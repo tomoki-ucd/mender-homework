@@ -73,7 +73,7 @@ brew install k3d kubectl helm gettext openssl@3
 Clone the repository to `~/mender-homework`. The commands below use this path, and the build container mounts it at `/repo`.
 
 ```zsh
-git clone <REPOSITORY_URL> ~/mender-homework
+git clone https://github.com/tomoki-ucd/mender-homework.git ~/mender-homework
 ```
 
 The other directories are created by the steps that first use them. They are outside the repository because they hold keys, secrets or large images.
