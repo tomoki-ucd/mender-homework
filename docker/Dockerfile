@@ -18,7 +18,7 @@ RUN pip3 install --no-cache-dir "kas==${KAS_VERSION}"
 
 RUN useradd -m -u 1000 -s /bin/bash builder
 USER builder
-RUN git config --global --add safe.directory /repo
+RUN git config --global --add safe.directory /repo \
  && git config --global url."https://git.openembedded.org/".insteadOf "git://git.openembedded.org/" \
  && git config --global url."https://git.yoctoproject.org/".insteadOf "git://git.yoctoproject.org/"
 
